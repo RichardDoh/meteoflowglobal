@@ -1,0 +1,6 @@
+-- OPTIONAL: create a least-privilege role for the website (run as an admin, edit the password).
+-- The website only needs INSERT. Staff exports use a separate read role.
+-- create role meteoflow_web login password 'CHANGE_ME';
+-- grant usage on schema public to meteoflow_web;
+-- grant insert on contact_submissions, partnership_enquiries to meteoflow_web;
+-- alter table contact_submissions force row level security;  -- then add insert-only policies for meteoflow_web if RLS is kept on

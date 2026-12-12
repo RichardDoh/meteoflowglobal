@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* ─── Typography ────────────────────────────────────────────────────────────
+   Self-hosted, identical to the MeteoFlow v2.3 application (public/fonts):
+     · Poppins 500/600/700 — headings, navigation, card titles, statements.
+     · DM Sans 400–700 (variable) — body, buttons, forms, labels, tables.
+   Ghanaian letters (ɛ ɔ ŋ ʋ …) that DM Sans does not draw fall back to the
+   system font and Noto Sans; the rest of the word stays DM Sans. */
+@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans-var.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  /* Atmospheric Intelligence — supplementary palette (extends, never replaces, the brand blues) */
+  --atmo-deep: #061622;
+  --atmo-ocean: #0c2538;
+  --atmo-teal: #168c81;
+  --atmo-cyan: #62dcd4;
+  --atmo-cloud: #f2f7fa;
+  --gold: #c9a66b;
+  --gold-text-dark: #d9bb85;   /* 9.6:1 on --atmo-deep */
+  --font-heading: "Poppins", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+
+/* ─── Theme tokens — taken verbatim from meteoflow/src/index.css ─────────── */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --brand-1: #6ba4f8;
+  --brand-2: #2b44e8;
+  --ink-strong: #0b1220;
+
+  --ink-rgb: 29, 29, 31;
+  --accent-rgb: 0, 113, 227;
+
+  --bg: #fbfbfd;
+  --panel: #ffffff;
+  --panel-rgb: 255, 255, 255;
+  --panel-2: #f5f5f7;
+  --text: #1d1d1f;
+
+  --accent: #0071e3;
+  --accent-ink: #ffffff;
+  --muted: #64748b;
+
+  --ok: #0f9d58;
+  --warn: #b26b00;
+  --danger: #d93025;
+  --info: #1a73e8;
+
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 34px rgba(15, 23, 42, 0.12);
+  --vibrancy: rgba(255, 255, 255, 0.72);
+  --vibrancy-blur: saturate(180%) blur(20px);
+  --hairline: rgba(0, 0, 0, 0.08);
+
+  /* Website-only semantic additions (accessible text roles; no new brand colours). */
+  --text-muted: #55627a;          /* 5.9:1 on --bg — body-size secondary text */
+  --accent-text: #0062c4;         /* accent for TEXT: 5.3:1 on --panel-2 (the brand --accent fill is 4.3:1 there) */
+  --ok-text: #0b7a43;             /* 5.3:1 on --panel */
+  --warn-text: #8a5300;           /* 6.4:1 on --panel */
+  --brand-gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  --deep: #061622;                /* signature sections stay deep in both themes */
+  --deep-2: #0c2538;
+  --gold-text: #8a6a2f;           /* 5.2:1 on --bg */
+  --section-cloud: radial-gradient(1200px 420px at 12% 0%, rgba(98,164,248,0.10), transparent 70%), radial-gradient(900px 380px at 92% 100%, rgba(98,220,212,0.10), transparent 70%), linear-gradient(180deg, #f6f9fc, #eef4f8);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-1: #7db2ff;
+  --brand-2: #5568ff;
+  --ink-strong: #f1f5f9;
+  --ink-rgb: 224, 232, 240;
+  --accent-rgb: 102, 160, 255;
+
+  --bg: #0b1220;
+  --panel: #111a2c;
+  --panel-rgb: 17, 26, 44;
+  --panel-2: #162238;
+  --text: #e6edf6;
+
+  --accent: #66a0ff;
+  --accent-ink: #0b1220;
+  --muted: #78909c;
+
+  --ok: #00e676;
+  --warn: #ffd740;
+  --danger: #ff5252;
+  --info: #4fc3f7;
+
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 34px rgba(0, 0, 0, 0.55);
+  --vibrancy: rgba(17, 26, 44, 0.78);
+  --vibrancy-blur: saturate(180%) blur(20px);
+  --hairline: rgba(255, 255, 255, 0.1);
+
+  --text-muted: #a3b3c6;          /* 8.6:1 on --bg (the original --muted is kept for non-text) */
+  --accent-text: #66a0ff;
+  --ok-text: #00e676;
+  --warn-text: #ffd740;
+  --deep: #061622;
+  --deep-2: #0c2538;
+  --gold-text: #d9bb85;
+  --section-cloud: radial-gradient(1200px 420px at 12% 0%, rgba(85,104,255,0.12), transparent 70%), radial-gradient(900px 380px at 92% 100%, rgba(98,220,212,0.08), transparent 70%), linear-gradient(180deg, #0b1a28, #0b1220);
+}
+
+/* Expose tokens to Tailwind utilities (bg-panel, text-muted, …). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-text: var(--text);
+  --color-ink: var(--ink-strong);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-link: var(--accent-text);
+  --color-brand-1: var(--brand-1);
+  --color-brand-2: var(--brand-2);
+  --color-hairline: var(--hairline);
+  --color-ok: var(--ok-text);
+  --color-warn: var(--warn-text);
+  --color-danger: var(--danger);
+  --color-deep: var(--deep);
+  --color-gold: var(--gold-text);
+  --color-cyan: var(--atmo-cyan);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --radius-card: var(--radius);
+  --radius-card-lg: var(--radius-lg);
+}
+
+@layer base {
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+/* Unlike the operational app, the corporate site scrolls normally. */
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); color: var(--ink-strong); letter-spacing: -0.015em; line-height: 1.15; }
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 600; }
+h4, h5, h6 { font-weight: 600; }
+::selection { background: rgba(var(--accent-rgb), 0.22); }
+a { color: inherit; text-decoration: none; }
+img, svg, video { max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Fluid type scale */
+.t-display { font-size: clamp(2.35rem, 1.6rem + 3.6vw, 4.5rem); line-height: 1.04; letter-spacing: -0.03em; }
+.t-h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.025em; }
+.t-h2 { font-size: clamp(1.65rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1.12; letter-spacing: -0.02em; }
+.t-h3 { font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem); }
+.t-lead { font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem); line-height: 1.6; color: var(--text-muted); }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.container-site { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(1rem, 0.5rem + 2.5vw, 2.5rem); }
+.section { padding-block: clamp(4rem, 3rem + 4vw, 7.5rem); }
+.section-tight { padding-block: clamp(3rem, 2.5rem + 2vw, 5rem); }
+.prose-measure { max-width: 68ch; }
+
+.gradient-text { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-rule { height: 3px; width: 56px; border-radius: 3px; background: var(--brand-gradient); }
+
+.surface { background: var(--panel); border: 1px solid var(--hairline); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.surface-2 { background: var(--panel-2); border-radius: var(--radius-lg); }
+
+}
+.font-heading { font-family: var(--font-heading); }
+
+/* Logo: the theme picks the file through CSS so switching is instant. */
+.mf-logo-dark { display: none; }
+:root[data-theme="dark"] .mf-logo-light { display: none; }
+:root[data-theme="dark"] .mf-logo-dark { display: block; }
+.deep-section .mf-logo-light { display: none; }
+.deep-section .mf-logo-dark { display: block; }
+
+/* Signature sections are deep navy in both themes. */
+.deep-section {
+  --text: #e6edf6;
+  --ink-strong: #f1f5f9;
+  --text-muted: #b4c2d4;
+  --accent: #8dbaff;
+  --accent-ink: #0b1220;
+  --accent-rgb: 141, 186, 255;
+  --accent-text: #8dbaff;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --panel: #0c2538;
+  --panel-2: #10304a;
+  --gold-text: #d9bb85;
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(85,104,255,0.20), transparent 65%),
+    radial-gradient(900px 500px at 0% 110%, rgba(22,140,129,0.20), transparent 60%),
+    linear-gradient(180deg, var(--atmo-deep), var(--atmo-ocean));
+  color: var(--text);
+}
+
+/* Native <details> accordions */
+details.faq > summary { list-style: none; cursor: pointer; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-icon { transform: rotate(45deg); }
+
+/* Hero / diagram motion (disabled under reduced motion above) */
+@keyframes flow-dash { to { stroke-dashoffset: -40; } }
+.flow-line { stroke-dasharray: 4 6; animation: flow-dash 2.4s linear infinite; }
+@keyframes pulse-soft { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+.wave-bar { transform-origin: center; animation: wave 1.1s ease-in-out infinite; }
+
+/* Article typography for MDX insights */
+.article-body { font-size: 1.075rem; line-height: 1.75; }
+.article-body > * + * { margin-top: 1.15em; }
+.article-body h2 { font-size: 1.6rem; margin-top: 2em; }
+.article-body h3 { font-size: 1.25rem; margin-top: 1.6em; }
+.article-body a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.article-body ul { list-style: disc; padding-left: 1.4em; }
+.article-body ol { list-style: decimal; padding-left: 1.4em; }
+.article-body li + li { margin-top: 0.4em; }
+.article-body blockquote { border-left: 3px solid var(--brand-1); padding-left: 1rem; color: var(--text-muted); }
+.article-body strong { color: var(--ink-strong); }
+
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 0.75rem 1rem; border-radius: 10px; font-weight: 700; }
+.skip-link:focus { top: 1rem; }
+
+/* Form controls */
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--ink-rgb), 0.18);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-input:hover { border-color: rgba(var(--ink-rgb), 0.32); }
+.field-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25); }
+.field-input[aria-invalid="true"] { border-color: var(--danger); }
+textarea.field-input { min-height: 132px; resize: vertical; }
+select.field-input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 21px, calc(100% - 15px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem; }
+
+/* Theme-specific media (screenshots captured from the app in each theme) */
+.show-dark { display: none; }
+:root[data-theme="dark"] .show-light { display: none; }
+:root[data-theme="dark"] .show-dark { display: block; }
+
+
+/* ─── Atmospheric Intelligence design system ─────────────────────────────── */
+.section-cloud { background: var(--section-cloud); }
+
+/* Scientific data label: coordinates, dates, sources */
+.data-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.deep-section .data-label { color: #9fc3cf; }
+.gold-rule { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+.text-gold-accent { color: var(--gold-text); }
+
+/* Fine contour texture for light sections */
+/* Painted on a pseudo-element so the decorative texture is never the page's LCP candidate. */
+.contour-texture::before { content: ""; position: absolute; inset: 0; background-image: url("/visuals/contours-light.svg"); background-size: 1200px auto; background-repeat: no-repeat; background-position: right -200px top -120px; }
+:root[data-theme="dark"] .contour-texture::before, .deep-section .contour-texture::before { background-image: url("/visuals/contours-dark.svg"); }
+
+/* Editorial list: replaces repetitive cards */
+.rule-list > * { border-top: 1px solid var(--hairline); }
+.rule-list > *:last-child { border-bottom: 1px solid var(--hairline); }
+
+/* Scroll reveal (progressive: only where scroll-driven animations exist; never hides content otherwise) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 38%; }
+  }
+}
+@keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+/* Streamline dash flow (SVG visuals) */
+@keyframes stream { to { stroke-dashoffset: -400; } }
+.stream { stroke-dasharray: 60 340; animation: stream 9s linear infinite; }
+@keyframes wave-out { 0% { transform: scale(0.35); opacity: 0.0; } 15% { opacity: 0.85; } 100% { transform: scale(1.6); opacity: 0; } }
+.wave-ring { transform-box: fill-box; transform-origin: center; animation: wave-out 6s ease-out infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-60px); } }
+.drift { animation: drift 24s ease-in-out infinite alternate; }
+
+/* Header over dark heroes */
+.header-overlay { --text: #e6edf6; --ink-strong: #f1f5f9; --text-muted: #b4c2d4; --accent-text: #8dbaff; --hairline: rgba(255,255,255,0.12); }
+.header-overlay .mf-logo-light { display: none; }
+.header-overlay .mf-logo-dark { display: block; }
+.header-overlay .theme-pill { background: rgba(255,255,255,0.08); }
+
+/* Paused state for continuous motion (WCAG 2.2.2) */
+.motion-paused .stream, .motion-paused .wave-ring, .motion-paused .drift, .motion-paused .flow-line, .motion-paused .pulse-soft { animation-play-state: paused; }
+.header-overlay { --panel: rgba(255,255,255,0.14); --panel-2: rgba(255,255,255,0.08); }
