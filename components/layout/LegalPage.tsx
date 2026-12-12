@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 
-export function LegalPage({ title, eyebrow, path, updated, children, draft = true }: { title: string; eyebrow: string; path: string; updated: string; children: ReactNode; draft?: boolean }) {
+export function LegalPage({ title, eyebrow, path, updated, children, draft = false }: { title: string; eyebrow: string; path: string; updated: string; children: ReactNode; draft?: boolean }) {
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} crumbs={[{ label: title, href: path }]} lead={<>Last updated: <time dateTime={updated}>{new Date(updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time></>} />
